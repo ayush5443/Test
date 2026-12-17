@@ -1,0 +1,140 @@
+public class CircularLinkedList {
+
+    class Node {
+        int data;
+        Node next;
+
+        Node(int data) {
+            this.data = data;
+            this.next = null;
+        }
+    }
+
+    private Node head;
+    private Node tail;
+
+    public CircularLinkedList() {
+        this.head = null;
+        this.tail = null;
+    }
+
+    public void insertAtBeginning(int data) {
+        Node newNode = new Node(data);
+
+        if (head == null) {
+            head = tail = newNode;
+            newNode.next = head;
+        } else {
+            newNode.next = head;
+            head = newNode;
+            tail.next = head;
+        }
+    }
+
+    public void insertAtEnd(int data) {
+        Node newNode = new Node(data);
+
+        if (tail == null) {
+            head = tail = newNode;
+            newNode.next = head;
+        } else {
+            tail.next = newNode;
+            tail = newNode;
+            tail.next = head;
+        }
+    }
+
+    public void search(int key) {
+        if (head == null) {
+            System.out.println("Value " + key + " not found.");
+            return;
+        }
+
+        Node temp = head;
+        int position = 1;
+
+        do {
+            if (temp.data == key) {
+                System.out.println("Value " + key + " found at position " + position);
+                return;
+            }
+            temp = temp.next;
+            position++;
+        } while (temp != head);
+
+        System.out.println("Value " + key + " not found.");
+    }
+
+    public void deleteByValue(int key) {
+        if (head == null) {
+            System.out.println("Value " + key + " not found.");
+            return;
+        }
+
+        Node current = head;
+        Node prev = tail;
+        boolean found = false;
+
+        do {
+            if (current.data == key) {
+                found = true;
+                break;
+            }
+            prev = current;
+            current = current.next;
+        } while (current != head);
+
+        if (!found) {
+            System.out.println("Value " + key + " not found.");
+            return;
+        }
+
+        if (current == head && current == tail) {
+            head = null;
+            tail = null;
+        } else if (current == head) {
+            head = head.next;
+            tail.next = head;
+        } else if (current == tail) {
+            tail = prev;
+            tail.next = head;
+        } else {
+            prev.next = current.next;
+        }
+    }
+
+    public void printCircular() {
+        System.out.print("Circular: ");
+        if (head == null) {
+            System.out.println("empty (null)");
+            return;
+        }
+
+        Node current = head;
+        do {
+            System.out.print(current.data + " -> ");
+            current = current.next;
+        } while (current != head);
+
+        System.out.println("(back to " + head.data + ")");
+    }
+
+    public static void main(String[] args) {
+        CircularLinkedList list = new CircularLinkedList();
+
+        list.insertAtEnd(10);
+        list.insertAtEnd(20);
+        list.insertAtEnd(30);
+        list.insertAtBeginning(5);
+
+        list.printCircular();
+
+        list.search(20);
+        list.search(99);
+
+        System.out.println("\nDeleting 20...");
+        list.deleteByValue(20);
+
+        list.printCircular();
+    }
+}
