@@ -1,0 +1,141 @@
+import java.util.Scanner;
+
+public class LinkedlistDemo {
+    public class Node {
+        int data;
+        Node next;
+
+        Node(int d) {
+            this.data = d;
+            this.next = null;
+        }
+    }
+
+    Node head = null;
+
+    // Insert an element into the linked list
+    void insert(int value) {
+        Node newNode = new Node(value);
+
+        if (head == null) {
+            head = newNode;
+        } else {
+            Node temp = head;
+
+            while (temp.next != null) {
+                temp = temp.next;
+            }
+
+            temp.next = newNode;
+        }
+
+        System.out.println("Inserted " + value + " in the linked list");
+    }
+
+    // Display elements and count the nodes
+    void displayandcount() {
+        int count = 0;
+
+        if (head == null) {
+            System.out.println("Linked list is empty");
+        } else {
+            Node temp = head;
+            System.out.println("Elements in the linked list are:");
+
+            while (temp != null) {
+                System.out.print(temp.data + " ");
+                count++;
+                temp = temp.next;
+            }
+
+            System.out.println("\nTotal number of elements in the linked list: " + count);
+        }
+    }
+
+    // Search for an element
+    void search(int value) {
+        int position = 0;
+
+        if (head == null) {
+            System.out.println("Linked list is empty.");
+            return;
+        }
+
+        Node temp = head;
+
+        while (temp != null) {
+            if (temp.data == value) {
+                System.out.println("Element found at position: " + position);
+                return;
+            }
+
+            position++;
+            temp = temp.next;
+        }
+
+        System.out.println("Element not found.");
+    }
+
+    // Delete an element
+    void delete(int value) {
+        if (head == null) {
+            System.out.println("Linked List is empty.");
+            return;
+        }
+
+        if (head.data == value) {
+            head = head.next;
+            System.out.println("Element deleted successfully.");
+            return;
+        }
+
+        Node temp = head;
+
+        while (temp.next != null && temp.next.data != value) {
+            temp = temp.next;
+        }
+
+        if (temp.next == null) {
+            System.out.println("Element not found.");
+        } else {
+            temp.next = temp.next.next;
+            System.out.println("Element deleted successfully.");
+        }
+    }
+
+    // Main method
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        LinkedlistDemo list = new LinkedlistDemo();
+
+        // Insertion
+        System.out.print("Enter the number of elements to insert: ");
+        int n = sc.nextInt();
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter element: ");
+            int value = sc.nextInt();
+            list.insert(value);
+        }
+
+        // Display and count
+        list.displayandcount();
+
+        // Search
+        System.out.print("\nEnter element to search: ");
+        int searchValue = sc.nextInt();
+        list.search(searchValue);
+
+        // Delete
+        System.out.print("\nEnter element to delete: ");
+        int deleteValue = sc.nextInt();
+        list.delete(deleteValue);
+
+        // Display after deletion
+        System.out.println("\nLinked list after deletion:");
+        list.displayandcount();
+
+        sc.close();
+    }
+}
