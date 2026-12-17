@@ -1,0 +1,57 @@
+import java.util.*;
+
+public class Graph {
+    public static void main(String args[]) {
+        int V = 4;
+
+        // Create Adjacency List
+        ArrayList<Integer> list[] = new ArrayList[V];
+        for (int i = 0; i < V; i++) {
+            list[i] = new ArrayList<>();
+        }
+
+        // Create Adjacency Matrix
+        int matrix[][] = new int[V][V];
+
+        // Insert 5 edges
+        int edges[][] = {
+            {0, 1},
+            {0, 2},
+            {1, 2},
+            {1, 3},
+            {2, 3}
+        };
+
+        for (int i = 0; i < 5; i++) {
+            int u = edges[i][0];
+            int v = edges[i][1];
+
+            // Adjacency List
+            list[u].add(v);
+            list[v].add(u);
+
+            // Adjacency Matrix
+            matrix[u][v] = 1;
+            matrix[v][u] = 1;
+        }
+
+        // Display Adjacency List
+        System.out.println("Adjacency List:");
+        for (int i = 0; i < V; i++) {
+            System.out.print(i + " -> ");
+            for (int j : list[i]) {
+                System.out.print(j + " ");
+            }
+            System.out.println();
+        }
+
+        // Display Adjacency Matrix
+        System.out.println("\nAdjacency Matrix:");
+        for (int i = 0; i < V; i++) {
+            for (int j = 0; j < V; j++) {
+                System.out.print(matrix[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}
