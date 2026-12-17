@@ -1,0 +1,174 @@
+class Main {
+    int queue[] = new int[5];
+    int front = -1, rear = -1;
+
+    // Enqueue
+    void enqueue(int x) {
+        if (isFull()) {
+            System.out.println("Queue is Full");
+        } else {
+            if (front == -1)
+                front = 0;
+            rear++;
+            queue[rear] = x;
+            System.out.println(x + " inserted");
+        }
+    }
+
+    // Dequeue
+    void dequeue() {
+        if (isEmpty()) {
+            System.out.println("Queue is Empty");
+        } else {
+            System.out.println(queue[front] + " deleted");
+            front++;
+
+            if (front > rear) {
+                front = rear = -1;
+            }
+        }
+    }
+
+    // Peek
+    void peek() {
+        if (isEmpty()) {
+            System.out.println("Queue is Empty");
+        } else {
+            System.out.println("Front element: " + queue[front]);
+        }
+    }
+
+    // Display
+    void display() {
+        if (isEmpty()) {
+            System.out.println("Queue is Empty");
+        } else {
+            for (int i = front; i <= rear; i++) {
+                System.out.print(queue[i] + " ");
+            }
+            System.out.println();
+        }
+    }
+
+    // isEmpty
+    boolean isEmpty() {
+        return front == -1;
+    }
+
+    // isFull
+    boolean isFull() {
+        return rear == queue.length - 1;
+    }
+
+    public static void main(String args[]) {
+        Main q = new Main();
+
+        q.enqueue(10);
+        q.enqueue(20);
+        q.enqueue(30);
+
+        q.display();
+        q.peek();
+
+        q.dequeue();
+        q.display();
+
+        System.out.println("Is Empty: " + q.isEmpty());
+        System.out.println("Is Full: " + q.isFull());
+    }
+}
+```[cite: 1, 2, 5]
+
+### 2. Circular Queue using Array
+
+```java
+class CircularQueue {
+    int q[] = new int[5];
+    int front = -1, rear = -1;
+
+    // Enqueue
+    void enqueue(int x) {
+        if (isFull()) {
+            System.out.println("Queue Overflow");
+        } else {
+            if (front == -1)
+                front = 0;
+
+            rear = (rear + 1) % q.length;
+            q[rear] = x;
+            System.out.println(x + " inserted");
+        }
+    }
+
+    // Dequeue
+    void dequeue() {
+        if (isEmpty()) {
+            System.out.println("Queue Underflow");
+        } else {
+            System.out.println(q[front] + " deleted");
+
+            if (front == rear) {
+                front = rear = -1;
+            } else {
+                front = (front + 1) % q.length;
+            }
+        }
+    }
+
+    // Peek
+    void peek() {
+        if (isEmpty()) {
+            System.out.println("Queue is Empty");
+        } else {
+            System.out.println("Front: " + q[front]);
+        }
+    }
+
+    // Display
+    void display() {
+        if (isEmpty()) {
+            System.out.println("Queue is Empty");
+        } else {
+            int i = front;
+
+            while (true) {
+                System.out.print(q[i] + " ");
+                if (i == rear)
+                    break;
+                i = (i + 1) % q.length;
+            }
+            System.out.println();
+        }
+    }
+
+    // isEmpty
+    boolean isEmpty() {
+        return front == -1;
+    }
+
+    // isFull
+    boolean isFull() {
+        return (rear + 1) % q.length == front;
+    }
+
+    public static void main(String args[]) {
+        CircularQueue c = new CircularQueue();
+
+        c.enqueue(10);
+        c.enqueue(20);
+        c.enqueue(30);
+        c.display();
+        c.peek();
+        c.dequeue();
+        c.display();
+
+        c.enqueue(40);
+        c.enqueue(50);
+        c.enqueue(60);
+        c.display();
+
+        System.out.println("Empty: " + c.isEmpty());
+        System.out.println("Full: " + c.isFull());
+    }
+}
+```[cite: 3, 4, 5]
