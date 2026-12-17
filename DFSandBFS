@@ -1,0 +1,79 @@
+import java.util.*;
+
+public class Graph {
+
+    static ArrayList<Integer> graph[] = new ArrayList[20];
+    static boolean visited[] = new boolean[20];
+
+    // DFS using recursion
+    static void DFS(int v) {
+        visited[v] = true;
+        System.out.print(v + " ");
+
+        for (int i : graph[v]) {
+            if (!visited[i]) {
+                DFS(i);
+            }
+        }
+    }
+
+    // BFS using Queue
+    static void BFS(int start) {
+        Queue<Integer> q = new LinkedList<>();
+        boolean seen[] = new boolean[20];
+
+        q.add(start);
+        seen[start] = true;
+
+        while (!q.isEmpty()) {
+            int v = q.remove();
+            System.out.print(v + " ");
+
+            for (int i : graph[v]) {
+                if (!seen[i]) {
+                    seen[i] = true;
+                    q.add(i);
+                }
+            }
+        }
+    }
+
+    public static void main(String args[]) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of vertices: ");
+        int n = sc.nextInt();
+
+        System.out.print("Enter number of edges: ");
+        int e = sc.nextInt();
+
+        // Create graph
+        for (int i = 0; i < n; i++) {
+            graph[i] = new ArrayList<>();
+        }
+
+        // Accept edges
+        System.out.println("Enter edges:");
+        for (int i = 0; i < e; i++) {
+            int u = sc.nextInt();
+            int v = sc.nextInt();
+
+            graph[u].add(v);
+            graph[v].add(u);
+        }
+
+        System.out.print("Enter starting vertex: ");
+        int start = sc.nextInt();
+
+        // DFS Traversal
+        System.out.print("DFS Traversal: ");
+        DFS(start);
+
+        // BFS Traversal
+        System.out.print("\nBFS Traversal: ");
+        BFS(start);
+
+        sc.close();
+    }
+}
